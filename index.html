@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Sarz Academy (TSA) — Music Learning Platform</title>
+  <meta name="description" content="The Sarz Academy (TSA) is a subscription music e-learning platform giving access to introductory courses across growing music programmes, external partnering-body courses, bootcamps, 1-on-1 mentorship, daily streaks and badges, an AI chatbot for clarity, and graded assignments and projects." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#partner-courses">Skip to curriculum</a>
+
+  <!-- Top Navigation (Floating center pill + non-conflicting secondary right-side pill actions) -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="site-nav-inner">
+      <a href="#top" class="site-brand" aria-label="The Sarz Academy home">
+        <img class="brand-wordmark" src="assets/brand/tsa-wordmark.svg" alt="The Sarz Academy" width="44" height="42" />
+      </a>
+
+      <div class="nav-pill-group">
+        <a href="#partner-courses" class="nav-pill-link">Programmes</a>
+        <a href="#assessments" class="nav-pill-link">Features</a>
+        <a href="#alumni" class="nav-pill-link">Alumni</a>
+        <a href="#pricing" class="nav-pill-link">Pricing</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="#pricing" class="nav-btn-secondary">Start Learning</a>
+        <a href="#enrollmentPanel" class="nav-btn-ghost">Sign in</a>
+      </div>
+
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <a href="#partner-courses">Programmes</a>
+      <a href="#assessments">Features</a>
+      <a href="#alumni">Alumni</a>
+      <a href="#pricing">Pricing</a>
+      <div class="mobile-drawer-actions">
+        <a href="#pricing" class="nav-btn-secondary">Start Learning</a>
+        <a href="#enrollmentPanel" class="nav-btn-ghost">Sign in</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Step 2: Interactive Music & E-Learning Mirror Ball Hero -->
+  <header class="hero ts-manifest-hero" id="top" aria-label="The Sarz Academy overview">
+    <div class="hero-orb-stage">
+      <!-- Interactive 3D Faceted Mirror Ball + E-Learning Orbital Nodes -->
+      <div class="mirror-stage" id="mirrorStage" data-active-pillar="courses">
+        <!-- Geometric orbital constellation arc locked to the mirror ball center (320, 316) -->
+        <svg class="mirror-orbit-svg" viewBox="0 0 640 360" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="orbitArcGrad" x1="89" y1="267" x2="551" y2="267" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#95577D" stop-opacity="0.18"/>
+              <stop offset="28%" stop-color="#D7A7C4" stop-opacity="0.58"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.62"/>
+              <stop offset="72%" stop-color="#DF9F89" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#B07565" stop-opacity="0.18"/>
+            </linearGradient>
+            <linearGradient id="orbitProgressGrad" x1="156" y1="146" x2="484" y2="146" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#95577D" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#B07565" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Outer constellation chords matching reference geometry -->
+          <path d="M 104 236 L 156 146 L 236 88 L 320 80 L 404 88 L 484 146 L 536 236" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <path d="M 122 198 L 198 104 L 320 80 L 442 104 L 518 198" stroke="rgba(176,117,101,0.18)" stroke-width="1"/>
+          <path d="M 156 146 Q 238 74 320 80 Q 402 74 484 146" stroke="rgba(149,87,125,0.22)" stroke-width="1"/>
+
+          <!-- Primary concentric orbital arc (cx=320, cy=316, r=236) -->
+          <path d="M 89.2 266.9 A 236 236 0 0 1 550.8 266.9" stroke="url(#orbitArcGrad)" stroke-width="1.15"/>
+
+          <!-- Active e-learning progression arc (dynamically highlighted via JS) -->
+          <path id="orbitActiveArc" d="M 89.2 266.9 A 236 236 0 0 1 156.1 146.2" stroke="url(#orbitProgressGrad)" stroke-width="1.75" stroke-linecap="round"/>
+
+          <!-- Subtle acoustic crown ticks seated beneath the apex node -->
+          <g class="orbit-eq-ticks" stroke="rgba(223,159,137,0.52)" stroke-width="1.25" stroke-linecap="round">
+            <line x1="304" y1="95" x2="304" y2="103"/>
+            <line x1="312" y1="91" x2="312" y2="104"/>
+            <line x1="320" y1="88" x2="320" y2="106"/>
+            <line x1="328" y1="91" x2="328" y2="104"/>
+            <line x1="336" y1="95" x2="336" y2="103"/>
+          </g>
+        </svg>
+
+        <!-- Full-stage Interactive 3D Canvas Mirror Ball (seamless alpha fade, drag to spin) -->
+        <canvas class="mirror-canvas" id="mirrorBallCanvas" width="640" height="360" aria-label="Interactive 3D music mirror ball. Drag to spin or select an orbital learning pillar."></canvas>
+
+        <!-- Three Orbital E-Learning Pillar Nodes pinned directly on the SVG arc -->
+        <button type="button" class="orbit-node orbit-node-left is-active" data-orb-pillar="courses" aria-pressed="true">
+          <span class="orbit-pin" aria-hidden="true"></span>
+          <span class="orbit-label">Courses</span>
+        </button>
+
+        <button type="button" class="orbit-node orbit-node-top" data-orb-pillar="bootcamps" aria-pressed="false">
+          <span class="orbit-pin" aria-hidden="true"></span>
+          <span class="orbit-label">Bootcamps</span>
+        </button>
+
+        <button type="button" class="orbit-node orbit-node-right" data-orb-pillar="projects" aria-pressed="false">
+          <span class="orbit-pin" aria-hidden="true"></span>
+          <span class="orbit-label">Projects</span>
+        </button>
+      </div>
+
+      <!-- Centered Monumental Hero Copy & Primary Actions -->
+      <div class="hero-center-copy">
+        <p class="hero-orb-readout" id="orbReadout" aria-live="polite">Introductory courses included across expanding music programmes.</p>
+
+        <h1 class="hero-center-title">
+          <span>Learn music production,</span>
+          <span>artistry and business.</span>
+        </h1>
+
+        <p class="hero-center-sub">In-house and partner music courses, bootcamps, 1&#8209;on&#8209;1 mentorship, and graded projects in one subscription.</p>
+
+        <div class="hero-center-actions">
+          <a href="#pricing" class="ts-button">Start learning</a>
+          <a href="#partner-courses" class="ts-link-quiet">Explore programmes</a>
+        </div>
+
+        <div class="hero-social-proof">
+          <span class="manifest-avatars" aria-label="TSA alumni Young John, Dunnie, and Jossie">
+            <img src="assets/brand/alumni-young-john.png" alt="Young John" width="28" height="28" />
+            <img src="assets/brand/alumni-dunnie.png" alt="Dunnie" width="28" height="28" />
+            <img src="assets/brand/alumni-jossie.png" alt="Jossie" width="28" height="28" />
+          </span>
+          <span>Six years, 100+ alumni including Young John, Dunnie, and Jossie.</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Partnering Bodies Logo Strip (Placeholder grey logos — replace each slot with real partner SVG/PNG later) -->
+    <section class="partner-logos-band" aria-label="Partnering bodies and collaborators">
+      <div class="partner-logos-inner">
+        <p class="partner-logos-label">Course &amp; industry partners</p>
+        <ul class="partner-logos-grid">
+          <!-- Partner logo 1: replace inline SVG with <img src="assets/partners/logo-1.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 1 placeholder logo">
+              <circle cx="14" cy="14" r="8.5" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="14" cy="14" r="3" fill="currentColor"/>
+              <text x="30" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 01</text>
+            </svg>
+          </li>
+
+          <!-- Partner logo 2: replace inline SVG with <img src="assets/partners/logo-2.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 2 placeholder logo">
+              <rect x="6" y="7" width="4" height="14" rx="1" fill="currentColor"/>
+              <rect x="12.5" y="4" width="4" height="20" rx="1" fill="currentColor"/>
+              <rect x="19" y="10" width="4" height="11" rx="1" fill="currentColor"/>
+              <text x="31" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 02</text>
+            </svg>
+          </li>
+
+          <!-- Partner logo 3: replace inline SVG with <img src="assets/partners/logo-3.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 3 placeholder logo">
+              <polygon points="14,5 23,21 5,21" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <text x="31" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 03</text>
+            </svg>
+          </li>
+
+          <!-- Partner logo 4: replace inline SVG with <img src="assets/partners/logo-4.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 4 placeholder logo">
+              <rect x="6" y="6" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10 14h8M14 10v8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <text x="31" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 04</text>
+            </svg>
+          </li>
+
+          <!-- Partner logo 5: replace inline SVG with <img src="assets/partners/logo-5.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 5 placeholder logo">
+              <path d="M6 17c2.5-6 5.5-6 8 0s5.5 6 8 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M6 11c2.5-4 5.5-4 8 0s5.5 4 8 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+              <text x="31" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 05</text>
+            </svg>
+          </li>
+
+          <!-- Partner logo 6: replace inline SVG with <img src="assets/partners/logo-6.svg" alt="Partner Name" /> -->
+          <li class="partner-logo-slot">
+            <svg viewBox="0 0 132 28" fill="none" aria-label="Partner 6 placeholder logo">
+              <polygon points="14,4.5 22.5,9.5 22.5,18.5 14,23.5 5.5,18.5 5.5,9.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+              <circle cx="14" cy="14" r="2.5" fill="currentColor"/>
+              <text x="31" y="18.5" fill="currentColor" font-family="Graphik, Inter, sans-serif" font-size="11.5" font-weight="600" letter-spacing="1.4">PARTNER 06</text>
+            </svg>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 2: Scannable Platform Explorer & Expanding Programmes -->
+    <section class="partners-piece" id="partner-courses" aria-labelledby="partners-heading" data-reveal-section>
+      <!-- Concise Header + 3-Fact Instant-Scan Access Strip -->
+      <div class="partners-header-grid" data-reveal="lead">
+        <h2 class="partners-heading" id="partners-heading">One platform. Growing music programmes.</h2>
+
+        <dl class="access-facts" aria-label="How TSA courses and pricing work">
+          <div class="access-fact">
+            <dt>Subscription</dt>
+            <dd>Platform + all intro courses</dd>
+          </div>
+          <div class="access-fact">
+            <dt>Advanced courses</dt>
+            <dd>Priced per tutor &amp; course</dd>
+          </div>
+          <div class="access-fact">
+            <dt>Partner bodies</dt>
+            <dd>External specialist courses</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Interactive 3D Flip Deck (Illustration Front, Full Details Back on Hover/Tap) -->
+      <div class="flip-stage" data-reveal="support-1">
+        <!-- Subtle horizontal studio light streaks behind deck (TSA #B07565 & #95577D) -->
+        <div class="flip-stage-streaks" aria-hidden="true"></div>
+
+        <div class="flip-deck" aria-label="Explore what The Sarz Academy offers — hover or tap any card to flip for details">
+          <!-- Card 1: Programmes & Courses -->
+          <article class="flip-card flip-card-1" data-flip-card tabindex="0" aria-label="Programmes and courses card. Hover or press Enter to flip for details.">
+            <div class="flip-card-inner">
+              <!-- Front Face: Duotone Halftone Illustration -->
+              <div class="flip-face flip-face-front tone-crimson">
+                <img class="flip-art" src="assets/plates/video-poster.png" alt="Music producer working at an analog studio console" width="420" height="560" />
+                <div class="flip-halftone" aria-hidden="true"></div>
+                <div class="flip-front-content">
+                  <div class="flip-card-top">
+                    <img class="flip-brand-mark" src="assets/brand/tsa-wordmark.svg" alt="" width="28" height="27" aria-hidden="true" />
+                    <span class="flip-brand-tag">TSA<br />Programmes</span>
+                  </div>
+
+                  <div class="flip-card-bottom">
+                    <span class="flip-meta-label">CURRICULUM</span>
+                    <h3 class="flip-front-title">Programmes &amp; Courses</h3>
+                    <div class="flip-front-foot">
+                      <div>
+                        <span class="flip-meta-label">ACCESS</span>
+                        <span class="flip-meta-val">Intro + Partner</span>
+                      </div>
+                      <span class="flip-cue" aria-hidden="true" title="Flip for details">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Back Face: Detailed Information -->
+              <div class="flip-face flip-face-back tone-crimson">
+                <div class="flip-back-head">
+                  <span class="flip-back-kicker">Platform Curriculum</span>
+                  <h4>Programmes &amp; Courses</h4>
+                </div>
+                <p class="flip-back-summary">Your annual subscription opens the platform and all introductory courses across our expanding programmes.</p>
+                <ul class="flip-back-list">
+                  <li>In-house tracks across production, business, PR, A&amp;R, artistry &amp; design — growing as new courses launch</li>
+                  <li>Advanced courses require an extra fee set per tutor &amp; course</li>
+                  <li>External partnering-body programmes hosted directly inside TSA</li>
+                </ul>
+                <a href="#pricing" class="flip-back-link">See subscription access →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Bootcamps & Mentors -->
+          <article class="flip-card flip-card-2" data-flip-card tabindex="0" aria-label="Bootcamps and mentorship card. Hover or press Enter to flip for details.">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-face-front tone-terracotta">
+                <img class="flip-art" src="assets/plates/track-thumb-1.png" alt="Producers collaborating inside a recording studio" width="420" height="560" />
+                <div class="flip-halftone" aria-hidden="true"></div>
+                <div class="flip-front-content">
+                  <div class="flip-card-top">
+                    <img class="flip-brand-mark" src="assets/brand/tsa-wordmark.svg" alt="" width="28" height="27" aria-hidden="true" />
+                    <span class="flip-brand-tag">TSA<br />Mentorship</span>
+                  </div>
+
+                  <div class="flip-card-bottom">
+                    <span class="flip-meta-label">GUIDED PRACTICE</span>
+                    <h3 class="flip-front-title">Bootcamps &amp; Mentors</h3>
+                    <div class="flip-front-foot">
+                      <div>
+                        <span class="flip-meta-label">FORMAT</span>
+                        <span class="flip-meta-val">Cohorts &amp; 1-on-1</span>
+                      </div>
+                      <span class="flip-cue" aria-hidden="true" title="Flip for details">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-face flip-face-back tone-terracotta">
+                <div class="flip-back-head">
+                  <span class="flip-back-kicker">Guided Practice</span>
+                  <h4>Bootcamps &amp; Mentors</h4>
+                </div>
+                <p class="flip-back-summary">Short, focused bootcamps paired with private 1-on-1 feedback sessions from working music professionals.</p>
+                <ul class="flip-back-list">
+                  <li>Online cohorts, workshops, and partner-led intensives across disciplines</li>
+                  <li>1-on-1 mentor reviews on mixes, split sheets, and release rollouts</li>
+                  <li>Access to the TSA Alumni Network &amp; global music job board</li>
+                </ul>
+                <a href="#bootcamps" class="flip-back-link">Explore bootcamps →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: AI Chatbot & Streaks -->
+          <article class="flip-card flip-card-3" data-flip-card tabindex="0" aria-label="AI chatbot, streaks and badges card. Hover or press Enter to flip for details.">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-face-front tone-plum">
+                <img class="flip-art" src="assets/plates/track-thumb-2.png" alt="Music learner studying publishing and production notes" width="420" height="560" />
+                <div class="flip-halftone" aria-hidden="true"></div>
+                <div class="flip-front-content">
+                  <div class="flip-card-top">
+                    <img class="flip-brand-mark" src="assets/brand/tsa-wordmark.svg" alt="" width="28" height="27" aria-hidden="true" />
+                    <span class="flip-brand-tag">TSA<br />Momentum</span>
+                  </div>
+
+                  <div class="flip-card-bottom">
+                    <span class="flip-meta-label">CLARITY &amp; HABITS</span>
+                    <h3 class="flip-front-title">AI Chatbot &amp; Streaks</h3>
+                    <div class="flip-front-foot">
+                      <div>
+                        <span class="flip-meta-label">SUPPORT</span>
+                        <span class="flip-meta-val">Instant Q&amp;A + XP</span>
+                      </div>
+                      <span class="flip-cue" aria-hidden="true" title="Flip for details">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-face flip-face-back tone-plum">
+                <div class="flip-back-head">
+                  <span class="flip-back-kicker">Study Momentum</span>
+                  <h4>AI Chatbot &amp; Streaks</h4>
+                </div>
+                <p class="flip-back-summary">Ask quick clarity questions anytime while building steady creative habits with daily streaks and badges.</p>
+                <ul class="flip-back-list">
+                  <li>AI chatbot clarifies lesson terms, royalty splits, and assignment briefs</li>
+                  <li>Daily study streaks and verified XP track real learning consistency</li>
+                  <li>Earn skill badges as you unlock curriculum milestones</li>
+                </ul>
+                <a href="#assessments" class="flip-back-link">Preview streaks &amp; badges →</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: Graded Projects -->
+          <article class="flip-card flip-card-4" data-flip-card tabindex="0" aria-label="Assignments and graded projects card. Hover or press Enter to flip for details.">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-face-front tone-bronze">
+                <img class="flip-art" src="assets/plates/track-thumb-5.png" alt="Recording artist performing a final vocal project at a studio microphone" width="420" height="560" />
+                <div class="flip-halftone" aria-hidden="true"></div>
+                <div class="flip-front-content">
+                  <div class="flip-card-top">
+                    <img class="flip-brand-mark" src="assets/brand/tsa-wordmark.svg" alt="" width="28" height="27" aria-hidden="true" />
+                    <span class="flip-brand-tag">TSA<br />Assessment</span>
+                  </div>
+
+                  <div class="flip-card-bottom">
+                    <span class="flip-meta-label">CERTIFICATION</span>
+                    <h3 class="flip-front-title">Graded Projects</h3>
+                    <div class="flip-front-foot">
+                      <div>
+                        <span class="flip-meta-label">OUTCOME</span>
+                        <span class="flip-meta-val">Verified Work</span>
+                      </div>
+                      <span class="flip-cue" aria-hidden="true" title="Flip for details">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flip-face flip-face-back tone-bronze">
+                <div class="flip-back-head">
+                  <span class="flip-back-kicker">Verified Outcomes</span>
+                  <h4>Graded Projects</h4>
+                </div>
+                <p class="flip-back-summary">Every course assesses real studio and business output—mixes, split sheets, and release plans—not passive watching.</p>
+                <ul class="flip-back-list">
+                  <li>Module assignments must pass before advancing to the next stage</li>
+                  <li>Final project submission evaluated for real-world readiness</li>
+                  <li>Verified TSA certificate tied directly to your finished project</li>
+                </ul>
+                <a href="#assessments" class="flip-back-link">See assessment flow →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="flip-hint-note">Hover any card to flip for full details (tap on mobile).</p>
+      </div>
+
+      <div class="partners-action-row" data-reveal="support-2">
+        <a href="#pricing" class="ts-button">View subscription</a>
+        <a href="#assessments" class="ts-link-quiet">See how assessments work</a>
+      </div>
+    </section>
+
+    <!-- Section 3: Product UI Feature Showcase (Floating App Mockups matching Reference Style) -->
+    <section class="ts-section workbench-piece" id="assessments" aria-labelledby="workbench-heading">
+      <div class="ts-section-head">
+        <h2 class="ts-heading" id="workbench-heading">Built for real music progress.</h2>
+        <p class="ts-lead">Graded projects, daily streaks, focused bootcamps, and 1&#8209;on&#8209;1 mentorship working together inside TSA.</p>
+      </div>
+
+      <div class="feat-showcase-grid">
+        <!-- Card 1: Floating Assessment App Window (Image 2 Style — Glowing Aura + Clean List UI) -->
+        <article class="feat-card" id="featureAssessments" aria-labelledby="wb-gate-title">
+          <div class="feat-stage stage-glow-terra">
+            <div class="ui-window-frame" id="assessMockup" role="button" tabindex="0" aria-label="Interactive course assessment preview. Click to preview unlocking the final project.">
+              <div class="ui-win-head">
+                <span class="ui-win-title">Publishing &amp; Royalties</span>
+                <span class="ui-status-pill" id="gateProgressLabel">2 / 5 passed</span>
+              </div>
+              <ul class="ui-check-list">
+                <li class="ui-row is-done">
+                  <span class="ui-ico ico-terra" aria-hidden="true">✓</span>
+                  <span class="ui-row-name">Composition vs. Master</span>
+                  <span class="ui-row-val">94%</span>
+                </li>
+                <li class="ui-row is-done">
+                  <span class="ui-ico ico-plum" aria-hidden="true">✓</span>
+                  <span class="ui-row-name">Neighbouring Royalties</span>
+                  <span class="ui-row-val">91%</span>
+                </li>
+                <li class="ui-row is-focus" id="gateStep3">
+                  <span class="ui-ico ico-live" aria-hidden="true">●</span>
+                  <span class="ui-row-name">Split Sheet Assignment</span>
+                  <span class="ui-row-badge" id="gateStep3Score">Submit</span>
+                </li>
+                <li class="ui-row is-faded" id="gateStep5">
+                  <span class="ui-ico ico-muted" aria-hidden="true">★</span>
+                  <span class="ui-row-name">Final Project &amp; Cert</span>
+                  <span class="ui-row-val" id="gateStep5Score">Locked</span>
+                </li>
+              </ul>
+              <div class="ui-fade-floor" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="feat-copy">
+            <h3 id="wb-gate-title">Assignments &amp; Final Project</h3>
+            <p>Submit practical mixes, split sheets, and release plans to pass courses and earn certification.</p>
+          </div>
+        </article>
+
+        <!-- Card 2: Peeking Mobile Streak & XP Screen (Image 1 Right Style — Phone Frame + 2 Metric Tiles + Growth Curve) -->
+        <article class="feat-card" id="featureStreaks" aria-labelledby="wb-streaks-title">
+          <div class="feat-stage stage-glow-plum stage-phone-crop">
+            <div class="ui-phone-frame" id="streakMockup" role="button" tabindex="0" aria-label="Interactive learning streak preview. Click to log today's lesson.">
+              <div class="ui-phone-status" aria-hidden="true">
+                <span>9:41</span>
+                <span class="ui-phone-signal">•••</span>
+              </div>
+
+              <span class="ui-phone-kicker">Learning Streak</span>
+              <div class="ui-phone-hero-num"><span id="wbStreakDays">14</span> days</div>
+
+              <div class="ui-mini-metrics">
+                <div class="ui-mini-box">
+                  <span>Verified XP</span>
+                  <strong class="val-terra" id="wbXpPoints">1,250</strong>
+                </div>
+                <div class="ui-mini-box">
+                  <span>Skill Badges</span>
+                  <strong class="val-plum" id="wbBadgeCount">3 / 4</strong>
+                </div>
+              </div>
+
+              <div class="ui-phone-sub">Weekly consistency</div>
+              <div class="ui-day-pills" aria-hidden="true">
+                <span class="is-hit">M</span>
+                <span class="is-hit">T</span>
+                <span class="is-hit">W</span>
+                <span class="is-hit">T</span>
+                <span class="is-hit">F</span>
+                <span class="is-hit">S</span>
+                <span class="is-today" id="todayPill">S</span>
+              </div>
+
+              <svg class="ui-sparkline" viewBox="0 0 240 46" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="xpCurveGrad" x1="0" y1="0" x2="240" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#95577D"/>
+                    <stop offset="100%" stop-color="#DF9F89"/>
+                  </linearGradient>
+                  <linearGradient id="xpAreaGrad" x1="0" y1="0" x2="0" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#B07565" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#B07565" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M4 40 C42 36, 70 30, 108 26 C146 22, 184 14, 236 6 L236 46 L4 46 Z" fill="url(#xpAreaGrad)"/>
+                <path d="M4 40 C42 36, 70 30, 108 26 C146 22, 184 14, 236 6" stroke="url(#xpCurveGrad)" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="feat-copy">
+            <h3 id="wb-streaks-title">Daily Streaks &amp; Skill Badges</h3>
+            <p>Build steady study momentum with daily streaks, verified XP, and milestone badges.</p>
+          </div>
+        </article>
+
+        <!-- Card 3: 3 Fanned Layered Bootcamp Pass Cards (Image 1 Center Style — Tilted Cards + Vibrant Front Hero Card) -->
+        <article class="feat-card" id="bootcamps" aria-labelledby="bootcamps-heading">
+          <div class="feat-stage stage-glow-crimson">
+            <div class="ui-fan-stack" id="bootcampFan" role="button" tabindex="0" aria-label="Interactive music bootcamp formats preview. Click to cycle featured bootcamp.">
+              <!-- Back-Left Tilted Card -->
+              <div class="ui-fan-card fan-left">
+                <span class="fan-eyebrow">WORKSHOP</span>
+                <span class="fan-meta">Publishing &amp; Rights</span>
+                <strong class="fan-big">Deals</strong>
+                <span class="fan-sub">Contracts &amp; splits</span>
+              </div>
+
+              <!-- Back-Right Tilted Card -->
+              <div class="ui-fan-card fan-right">
+                <span class="fan-eyebrow">INTENSIVE</span>
+                <span class="fan-meta">Songwriting</span>
+                <strong class="fan-big">Rollout</strong>
+                <span class="fan-sub">Demo to release</span>
+              </div>
+
+              <!-- Front Vibrant TSA Brand Card -->
+              <div class="ui-fan-card fan-center" id="fanFrontCard">
+                <div class="fan-brand-row">
+                  <span class="fan-brand-dot" aria-hidden="true"></span>
+                  <span class="fan-eyebrow" id="fanFrontTag">TSA COHORT</span>
+                </div>
+                <div class="fan-center-body">
+                  <span class="fan-meta" id="fanFrontSub">Production &amp; Mix</span>
+                  <strong class="fan-big" id="fanFrontTitle">Afrobeats</strong>
+                  <span class="fan-sub" id="fanFrontFoot">Online &amp; partner cohorts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="feat-copy">
+            <h3 id="bootcamps-heading">Focused Bootcamps</h3>
+            <p>Join short structured cohorts, workshops, and partner-led intensives across music disciplines.</p>
+          </div>
+        </article>
+
+        <!-- Card 4: Floating Stacked Avatar Feed with Bottom Fade (Image 1 Left Style — Crisp Top Cards + Soft Fade) -->
+        <article class="feat-card" id="mentorship" aria-labelledby="mentorship-heading">
+          <div class="feat-stage stage-glow-mixed">
+            <div class="ui-feed-stack" aria-label="Mentorship sessions and alumni job board preview">
+              <div class="ui-feed-item feed-1">
+                <img src="assets/brand/alumni-young-john.png" alt="TSA mentor session avatar" width="38" height="38" loading="lazy" />
+                <div class="ui-feed-text">
+                  <strong>Mix &amp; Master Critique</strong>
+                  <span>1-on-1 Producer Session</span>
+                </div>
+                <span class="ui-feed-pill pill-terra">30 min</span>
+              </div>
+
+              <div class="ui-feed-item feed-2">
+                <img src="assets/brand/alumni-dunnie.png" alt="TSA royalties review avatar" width="38" height="38" loading="lazy" />
+                <div class="ui-feed-text">
+                  <strong>Royalties &amp; Split Review</strong>
+                  <span>Music Business Mentor</span>
+                </div>
+                <span class="ui-feed-pill pill-plum">1-on-1</span>
+              </div>
+
+              <div class="ui-feed-item feed-3">
+                <img src="assets/brand/alumni-mac-niniola.png" alt="TSA rollout strategy avatar" width="38" height="38" loading="lazy" />
+                <div class="ui-feed-text">
+                  <strong>Artist Rollout Strategy</strong>
+                  <span>Lagos &middot; London &middot; Global</span>
+                </div>
+                <span class="ui-feed-pill pill-muted">Booked</span>
+              </div>
+
+              <div class="ui-feed-item feed-4">
+                <img src="assets/brand/alumni-jossie.png" alt="TSA alumni job board avatar" width="38" height="38" loading="lazy" />
+                <div class="ui-feed-text">
+                  <strong>A&amp;R &amp; Alumni Job Board</strong>
+                  <span>Direct industry roles</span>
+                </div>
+                <span class="ui-feed-pill pill-muted">Open</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="feat-copy">
+            <h3 id="mentorship-heading">1-on-1 Mentorship &amp; Job Board</h3>
+            <p>Book private feedback with working pros and connect across TSA's global alumni network.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 5: MasterClass-Inspired Alumni Stage & Verified Impact -->
+    <section class="ts-section alumni-piece" id="alumni" aria-labelledby="alumni-heading">
+      <div class="alumni-head-bar">
+        <h2 class="ts-heading" id="alumni-heading">Rooted in Africa's sound, built for everywhere.</h2>
+        <dl class="impact-pills" aria-label="Verified TSA heritage">
+          <div class="impact-pill">
+            <dd>6</dd>
+            <dt>Years since 2019</dt>
+          </div>
+          <div class="impact-pill">
+            <dd>100+</dd>
+            <dt>Global alumni</dt>
+          </div>
+        </dl>
+      </div>
+
+      <div class="alumni-stage">
+        <div class="alumni-quote-card">
+          <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+          <blockquote class="alumni-quote">The Sarz Academy is one like no other. It is a full-on training. I learnt about the business of operation, the art of production and how we can protect our right.</blockquote>
+          <div class="alumni-attrib">
+            <strong>Young John</strong>
+            <span>Music Producer, TSA Alumnus</span>
+          </div>
+        </div>
+
+        <figure class="alumni-portrait-card">
+          <img src="assets/brand/alumni-young-john.png" alt="Young John, Music Producer and TSA Alumnus" width="480" height="560" loading="lazy" />
+        </figure>
+      </div>
+
+      <ul class="alumni-chip-grid" aria-label="Verified TSA alumni">
+        <li class="alumni-chip">
+          <img src="assets/brand/alumni-young-john.png" alt="Young John" width="48" height="48" loading="lazy" />
+          <div>
+            <strong>Young John</strong>
+            <span>TSA Alumnus</span>
+          </div>
+        </li>
+        <li class="alumni-chip">
+          <img src="assets/brand/alumni-dunnie.png" alt="Dunnie" width="48" height="48" loading="lazy" />
+          <div>
+            <strong>Dunnie</strong>
+            <span>TSA Alumnus</span>
+          </div>
+        </li>
+        <li class="alumni-chip">
+          <img src="assets/brand/alumni-mac-niniola.png" alt="Mac Niniola" width="48" height="48" loading="lazy" />
+          <div>
+            <strong>Mac Niniola</strong>
+            <span>TSA Alumnus</span>
+          </div>
+        </li>
+        <li class="alumni-chip">
+          <img src="assets/brand/alumni-jossie.png" alt="Jossie" width="48" height="48" loading="lazy" />
+          <div>
+            <strong>Jossie</strong>
+            <span>TSA Alumnus</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Section 6: Monologue & Epidemic Sound-Inspired Annual Subscription -->
+    <section class="ts-section pricing-piece" id="pricing" aria-labelledby="pricing-heading">
+      <div class="pricing-center-head">
+        <h2 class="ts-heading" id="pricing-heading">One annual subscription to enter the academy.</h2>
+        <p class="ts-lead">Includes platform access and all introductory courses. Advanced courses are priced individually by tutor and course.</p>
+
+        <div class="pill-segment currency-segment" role="group" aria-label="Preview approximate price in local currency">
+          <button type="button" class="seg-btn curr-btn is-active" data-currency="USD">USD ($)</button>
+          <button type="button" class="seg-btn curr-btn" data-currency="NGN">NGN (&#8358;)</button>
+          <button type="button" class="seg-btn curr-btn" data-currency="GBP">GBP (&pound;)</button>
+          <button type="button" class="seg-btn curr-btn" data-currency="EUR">EUR (&euro;)</button>
+        </div>
+      </div>
+
+      <div class="plan-cards">
+        <!-- Plan 1: $35/yr -->
+        <article class="plan-card" data-plan="standard">
+          <div class="plan-card-top">
+            <span class="plan-eyebrow">Annual Membership</span>
+            <h3>TSA Platform Access</h3>
+          </div>
+
+          <div class="plan-price">
+            <strong id="priceStandard">$35</strong>
+            <span>/ year</span>
+          </div>
+          <p class="plan-billing-note" id="noteStandard">Billed annually in USD. Cancel anytime in settings.</p>
+
+          <ul class="plan-checks">
+            <li>Full TSA platform &amp; all introductory courses</li>
+            <li>Graded assignments, final projects &amp; certificates</li>
+            <li>In-platform AI chatbot, daily streaks &amp; skill badges</li>
+            <li>Bootcamps, 1-on-1 mentorship &amp; alumni job board</li>
+            <li>Add advanced &amp; partner courses anytime (priced per course)</li>
+          </ul>
+
+          <button type="button" class="ts-inline-btn ts-inline-btn-lg plan-cta select-plan-btn" data-select-plan="TSA Platform Access ($35/yr)">Choose Platform Access</button>
+        </article>
+
+        <!-- Plan 2: $70/yr + TSA Merch (Featured with Halftone Corner Bloom) -->
+        <article class="plan-card is-featured" data-plan="merch">
+          <div class="plan-halftone" aria-hidden="true"></div>
+          <div class="plan-card-top">
+            <div class="plan-top-row">
+              <span class="plan-eyebrow">Annual + Merch</span>
+              <span class="plan-badge-pill">Includes Merch Pack</span>
+            </div>
+            <h3>TSA Platform Access + Merch</h3>
+          </div>
+
+          <div class="plan-price">
+            <strong id="priceMerch">$70</strong>
+            <span>/ year</span>
+          </div>
+          <p class="plan-billing-note" id="noteMerch">Billed annually in USD. Official TSA Merch Pack included.</p>
+
+          <ul class="plan-checks">
+            <li class="is-highlight">Official The Sarz Academy Merch Pack shipped to you</li>
+            <li>Everything in TSA Platform Access included</li>
+            <li>All introductory courses across expanding programmes</li>
+            <li>Bootcamps, 1-on-1 mentorship &amp; alumni job board</li>
+            <li>Add advanced &amp; partner courses anytime (priced per course)</li>
+          </ul>
+
+          <button type="button" class="ts-button plan-cta select-plan-btn" data-select-plan="TSA Platform Access + Merch ($70/yr)">Choose Platform Access + Merch</button>
+        </article>
+      </div>
+
+      <!-- Compact Checkout Strip -->
+      <div class="enroll-card" id="enrollmentPanel" aria-live="polite">
+        <div class="enroll-copy">
+          <h3 id="enrollHeadline">Start with TSA Platform Access ($35/yr)</h3>
+          <p>Select your starting programme and enter your email to continue to checkout.</p>
+        </div>
+        <form class="enroll-form" id="enrollForm">
+          <label class="sr-only" for="enrollTrack">Starting programme</label>
+          <select id="enrollTrack" name="track">
+            <option value="Music Production &amp; Sound Engineering">Music Production &amp; Sound Engineering</option>
+            <option value="Music Business &amp; Administration">Music Business &amp; Administration</option>
+            <option value="Artist Management &amp; PR">Artist Management &amp; PR</option>
+            <option value="A&amp;R Specialists">A&amp;R Specialists</option>
+            <option value="Independent Artist Pathway">Independent Artist Pathway</option>
+            <option value="Music Design &amp; Marketing">Music Design &amp; Marketing</option>
+          </select>
+          <label class="sr-only" for="enrollEmail">Email address</label>
+          <input id="enrollEmail" name="email" type="email" required placeholder="you@studio.com" autocomplete="email" />
+          <button type="submit" class="ts-button">Continue to checkout</button>
+        </form>
+        <p class="enroll-feedback" id="enrollFeedback" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="footer-wordmark" src="assets/brand/tsa-wordmark.svg" alt="The Sarz Academy" width="44" height="42" />
+          <p>The Music Professional Pipeline. Structured music education, bootcamps, mentorship, and certification for learners worldwide.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#partner-courses">In-house programmes</a>
+          <a href="#partner-courses">Partner programmes</a>
+          <a href="#assessments">Assignments and projects</a>
+          <a href="#assessments">Streaks and badges</a>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <a href="#bootcamps">Bootcamps</a>
+          <a href="#mentorship">1-on-1 mentorship</a>
+          <a href="#alumni">Alumni stories</a>
+          <a href="#pricing">Annual subscription</a>
+        </div>
+        <div class="footer-col">
+          <h4>Connect</h4>
+          <div class="social-row">
+            <a href="#top" aria-label="The Sarz Academy on X">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3.5 3.5l5.2 6.8L3.2 16.5h1.9l4.4-4.9 3.8 4.9h3.5l-5.5-7.2 4.9-5.8h-1.9l-4 4.5-3.4-4.5H3.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="#top" aria-label="The Sarz Academy on Instagram">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.4"/><circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.4"/><circle cx="14.2" cy="5.8" r="0.9" fill="currentColor"/></svg>
+            </a>
+            <a href="#top" aria-label="The Sarz Academy on YouTube">
+              <svg viewBox="0 0 20 20" fill="none"><rect x="2.5" y="4.5" width="15" height="11" rx="3" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 7.5l4.5 2.5-4.5 2.5V7.5z" fill="currentColor"/></svg>
+            </a>
+          </div>
+          <p class="footer-note">Founded 2019, Lagos to the world</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 The Sarz Academy (TSA). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#pricing">Subscription terms</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Studio Snapshot Collage (Dummy placeholder images — swap src with real TSA photos later) -->
+    <div class="footer-collage" aria-label="The Sarz Academy studio snapshots">
+      <div class="footer-collage-track">
+        <!-- Dummy photo 1: replace src with real TSA photo -->
+        <figure class="snap-card snap-1">
+          <img src="assets/plates/track-thumb-1.png" alt="TSA studio session placeholder" width="340" height="240" loading="lazy" />
+        </figure>
+
+        <!-- Dummy photo 2: replace src with real TSA photo -->
+        <figure class="snap-card snap-2">
+          <img src="assets/plates/track-thumb-3.png" alt="TSA live stage and management placeholder" width="320" height="220" loading="lazy" />
+        </figure>
+
+        <!-- Center dark matte studio note card -->
+        <div class="snap-card snap-note">
+          <p class="snap-note-line">The Sarz Academy</p>
+          <p class="snap-note-line">Lagos, Nigeria &middot; Global</p>
+          <p class="snap-note-line snap-note-muted">Since 2019 &middot; 100+ Alumni</p>
+        </div>
+
+        <!-- Dummy photo 3: replace src with real TSA photo -->
+        <figure class="snap-card snap-3">
+          <img src="assets/plates/track-thumb-4.png" alt="TSA recording and A&R review placeholder" width="340" height="230" loading="lazy" />
+        </figure>
+
+        <!-- Dummy photo 4: replace src with real TSA photo -->
+        <figure class="snap-card snap-4">
+          <img src="assets/plates/track-thumb-6.png" alt="TSA creative direction placeholder" width="320" height="260" loading="lazy" />
+        </figure>
+      </div>
+      <div class="footer-collage-rail" aria-hidden="true"></div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

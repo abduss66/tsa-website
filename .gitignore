@@ -1,0 +1,8 @@
+# Local design tooling, build artifacts & review captures
+.impeccable/
+.taste-skill/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
