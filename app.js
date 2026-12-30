@@ -1342,4 +1342,39 @@
       });
     });
   });
+
+  // 9. Legal Pages Sticky Table of Contents Scroll-Spy
+  (() => {
+    const tocNav = document.querySelector("[data-legal-toc]");
+    const sections = Array.from(document.querySelectorAll("[data-legal-section]"));
+    if (!tocNav || !sections.length) return;
+
+    const links = Array.from(tocNav.querySelectorAll(".legal-toc-link"));
+    const setActive = (id) => {
+      links.forEach((link) => {
+        const active = link.getAttribute("href") === `#${id}`;
+        link.classList.toggle("is-active", active);
+      });
+    };
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        const hash = (link.getAttribute("href") || "").replace(/^#/, "");
+        if (hash) setActive(hash);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) setActive(visible[0].target.id);
+        },
+        { rootMargin: "-110px 0px -65% 0px", threshold: 0.01 }
+      );
+      sections.forEach((sec) => obs.observe(sec));
+    }
+  })();
 })();
