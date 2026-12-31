@@ -1152,10 +1152,18 @@
     const testimonials = [
       {
         quote: "The Sarz Academy is one like no other. It is a full-on training. I learnt about the business of operation, the art of production and how we can protect our right.",
-        name: "Young John",
+        name: "P.priime",
         role: "Music Producer, TSA Alumnus",
-        img: "assets/brand/alumni-young-john.png",
-        alt: "Young John, Music Producer and TSA Alumnus"
+        img: "assets/brand/alumni-ppriime.jpg",
+        alt: "P.priime, Music Producer and TSA Alumnus",
+        pos: "center 32%"
+      },
+      {
+        quote: "Learning alongside working producers and industry mentors changed how I approach releases, rights, and collaboration from day one.",
+        name: "Tempoe",
+        role: "Music Producer, TSA Alumnus",
+        img: "assets/brand/alumni-mac-niniola.png",
+        alt: "Tempoe, Music Producer and TSA Alumnus"
       },
       {
         quote: "TSA gave me structure around both my sound and the business behind every record. The mentorship and project reviews pushed my craft to a global level.",
@@ -1165,18 +1173,11 @@
         alt: "Dunnie, Producer, Artist and TSA Alumnus"
       },
       {
-        quote: "Learning alongside working producers and industry mentors changed how I approach releases, rights, and collaboration from day one.",
-        name: "Mac Niniola",
-        role: "TSA Alumnus",
-        img: "assets/brand/alumni-mac-niniola.png",
-        alt: "Mac Niniola, TSA Alumnus"
-      },
-      {
         quote: "Every module ends with real work you can stand behind—assignments, final projects, and feedback from people actually shaping the music industry.",
-        name: "Jossie",
-        role: "TSA Alumnus",
+        name: "STG",
+        role: "Sound Engineer & Producer, TSA Alumnus",
         img: "assets/brand/alumni-jossie.png",
-        alt: "Jossie, TSA Alumnus"
+        alt: "STG, Sound Engineer, Producer and TSA Alumnus"
       }
     ];
 
@@ -1236,6 +1237,7 @@
         if (counterEl) counterEl.textContent = `0${targetIdx + 1} / 0${testimonials.length}`;
         portraitEl.src = item.img;
         portraitEl.alt = item.alt;
+        portraitEl.style.objectPosition = item.pos || "center top";
       };
 
       if (immediate || reduced) {
@@ -1342,6 +1344,27 @@
       });
     });
   });
+
+  // 8b. Interactive FAQ Accordion (single-open smooth toggle with keyboard support)
+  (() => {
+    const accordion = document.querySelector("[data-faq-accordion]");
+    if (!accordion) return;
+    const items = Array.from(accordion.querySelectorAll(".faq-item"));
+
+    items.forEach((item) => {
+      const btn = item.querySelector(".faq-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        const willOpen = !item.classList.contains("is-open");
+        items.forEach((other) => {
+          const open = other === item ? willOpen : false;
+          other.classList.toggle("is-open", open);
+          const otherBtn = other.querySelector(".faq-trigger");
+          if (otherBtn) otherBtn.setAttribute("aria-expanded", String(open));
+        });
+      });
+    });
+  })();
 
   // 9. Legal Pages Sticky Table of Contents Scroll-Spy
   (() => {
