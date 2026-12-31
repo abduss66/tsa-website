@@ -1133,6 +1133,153 @@
     };
   })();
 
+  // 7a. Meet the Tutors Showcase (Exact inspo.mp4 Vertical-Rail Progress: Scroll + Auto-Cycle + Click)
+  (() => {
+    const section = document.getElementById("tutors");
+    const track = document.getElementById("tutorsScrollTrack");
+    const stage = document.getElementById("tutorPortraitStage");
+    const stageIndexEl = document.getElementById("tutorStageIndex");
+    const stageNameEl = document.getElementById("tutorStageName");
+    const stageRoleEl = document.getElementById("tutorStageRole");
+    const steps = Array.from(document.querySelectorAll("[data-tutor-step]"));
+    const slides = Array.from(document.querySelectorAll("[data-tutor-slide]"));
+
+    if (!section || !track || !steps.length || !slides.length) return;
+
+    const meta = [
+      { name: "Sarz", role: "Music Artist" },
+      { name: "Sekinat", role: "Legal Personnel" },
+      { name: "Twitchpapiii", role: "Music Producer" }
+    ];
+
+    const AUTO_STEP_MS = 5500;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let activeIdx = -1;
+    let currentProgress = 0;
+    let isInView = false;
+    let isHovered = false;
+    let lastScrollTime = 0;
+    let lastFrameTime = 0;
+    let rafScroll = false;
+    let rafAuto = null;
+
+    const setActiveTutor = (idx, progress = 0) => {
+      const clamped = ((idx % steps.length) + steps.length) % steps.length;
+      currentProgress = Math.max(0, Math.min(1, progress));
+
+      if (clamped !== activeIdx) {
+        activeIdx = clamped;
+        steps.forEach((step, i) => {
+          const active = i === clamped;
+          step.classList.toggle("is-active", active);
+          if (!active) step.style.setProperty("--step-progress", "0");
+          const btn = step.querySelector(".tutor-step-trigger");
+          if (btn) btn.setAttribute("aria-selected", String(active));
+        });
+        slides.forEach((slide, i) => slide.classList.toggle("is-active", i === clamped));
+        if (stage) stage.setAttribute("data-active-tutor", String(clamped));
+        if (stageIndexEl) stageIndexEl.textContent = `0${clamped + 1} / 0${steps.length}`;
+        if (stageNameEl) stageNameEl.textContent = meta[clamped].name;
+        if (stageRoleEl) stageRoleEl.textContent = meta[clamped].role;
+      }
+
+      const activeStep = steps[clamped];
+      if (activeStep) {
+        activeStep.style.setProperty("--step-progress", currentProgress.toFixed(4));
+      }
+    };
+
+    // Scroll-driven step switching + vertical rail progress while actively scrolling desktop track
+    const syncFromScroll = () => {
+      rafScroll = false;
+      if (window.innerWidth <= 960) return;
+
+      const rect = track.getBoundingClientRect();
+      // Only let scroll drive the steps while user is scrolling inside the track runway
+      if (rect.top > window.innerHeight * 0.45 || rect.bottom < window.innerHeight * 0.45) return;
+
+      const scrollable = Math.max(1, rect.height - window.innerHeight * 0.78);
+      const passed = -rect.top + window.innerHeight * 0.14;
+      const overall = Math.max(0, Math.min(0.9999, passed / scrollable));
+      const scaled = overall * steps.length;
+      const idx = Math.floor(scaled);
+      const localProgress = scaled - idx;
+
+      setActiveTutor(idx, localProgress);
+    };
+
+    const onScroll = () => {
+      lastScrollTime = performance.now();
+      if (rafScroll) return;
+      rafScroll = true;
+      requestAnimationFrame(syncFromScroll);
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    // Smooth vertical rail fill & auto-advance when user pauses while viewing (exact inspo.mp4 behavior)
+    const tickAuto = (now) => {
+      rafAuto = null;
+      if (!isInView || reduced) return;
+      if (!lastFrameTime) lastFrameTime = now;
+      const dt = Math.min(64, now - lastFrameTime);
+      lastFrameTime = now;
+
+      const scrollSettled = now - lastScrollTime > 700;
+      if (!isHovered && scrollSettled) {
+        currentProgress += dt / AUTO_STEP_MS;
+        if (currentProgress >= 1) {
+          setActiveTutor(activeIdx + 1, 0);
+        } else {
+          setActiveTutor(activeIdx, currentProgress);
+        }
+      }
+      rafAuto = requestAnimationFrame(tickAuto);
+    };
+
+    const startAuto = () => {
+      if (reduced || !isInView || rafAuto) return;
+      lastFrameTime = 0;
+      rafAuto = requestAnimationFrame(tickAuto);
+    };
+
+    section.addEventListener("pointerenter", () => { isHovered = true; });
+    section.addEventListener("pointerleave", () => { isHovered = false; lastFrameTime = 0; });
+
+    steps.forEach((step, idx) => {
+      const btn = step.querySelector(".tutor-step-trigger");
+      if (!btn) return;
+      btn.addEventListener("click", () => {
+        lastScrollTime = performance.now();
+        setActiveTutor(idx, 0);
+      });
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            isInView = entry.isIntersecting;
+            if (isInView) startAuto();
+            else if (rafAuto) {
+              cancelAnimationFrame(rafAuto);
+              rafAuto = null;
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      obs.observe(section);
+    } else {
+      isInView = true;
+      startAuto();
+    }
+
+    setActiveTutor(0, 0.08);
+  })();
+
   // 7b. Auto-Rotating Alumni Testimonial Stage + Manual Controls
   (() => {
     const stage = document.getElementById("alumniStage");

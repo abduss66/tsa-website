@@ -175,7 +175,7 @@ body {
   padding: 0;
   background: var(--bg-ink);
   color: var(--text-primary);
-  overflow-x: hidden;
+  overflow-x: clip;
   caret-color: var(--brand-terracotta);
 }
 
@@ -2530,6 +2530,345 @@ section[id] { scroll-margin-top: 88px; }
 @media (hover: hover) and (pointer: fine) {
   .seg-btn:not(.is-active):hover {
     color: #FFFFFF;
+  }
+}
+
+/* =========================================================
+   SECTION 4: MEET THE TUTORS (Exact inspo.mp4 Split Showcase)
+   Left: Borderless Vertical-Rail Steps (Inactive = Pill + Name Only) | Right: Floating Portrait Stage
+   ========================================================= */
+.tutors-scroll-track {
+  position: relative;
+  min-height: 185vh;
+}
+
+.tutors-sticky-stage {
+  position: sticky;
+  top: clamp(92px, 11vh, 132px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(36px, 5vw, 84px);
+  align-items: center;
+}
+
+/* Left Borderless Vertical-Rail Step List (Exact inspo.mp4 look) */
+.tutors-accordion-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.tutor-step {
+  position: relative;
+  padding-left: 26px;
+}
+
+/* Signature 2px vertical left track rail filling top-to-bottom while active */
+.tutor-rail {
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.tutor-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #FFFFFF 0%, #DF9F89 100%);
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.tutor-step[data-tutor-step="1"] .tutor-rail-fill {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DFB0CE 100%);
+}
+
+.tutor-step.is-active .tutor-rail-fill {
+  opacity: 1;
+  transform: scaleY(var(--step-progress, 0));
+}
+
+.tutor-step-trigger {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+/* Compact outlined step pill matching "01 Post" / "02 Lineup" / "03 Go" */
+.tutor-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+
+.tutor-step-num {
+  font-size: 0.76rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.36);
+  transition: color 220ms ease;
+}
+
+.tutor-step-role {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.44);
+  transition: color 220ms ease;
+}
+
+.tutor-step-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.42rem, 2.05vw, 1.92rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: rgba(255, 255, 255, 0.38);
+  transition: color 240ms ease;
+}
+
+.tutor-step:hover:not(.is-active) .tutor-step-pill {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.tutor-step:hover:not(.is-active) .tutor-step-role {
+  color: rgba(255, 255, 255, 0.72);
+}
+.tutor-step:hover:not(.is-active) .tutor-step-name {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.tutor-step.is-active .tutor-step-pill {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.20);
+}
+.tutor-step.is-active .tutor-step-num {
+  color: rgba(255, 255, 255, 0.56);
+}
+.tutor-step.is-active .tutor-step-role {
+  color: #EAEAEA;
+}
+.tutor-step.is-active .tutor-step-name {
+  color: #FFFFFF;
+}
+
+/* Smooth Accordion Details Reveal (Collapsed to 0fr when inactive) */
+.tutor-step-expand {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 380ms cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 280ms ease;
+}
+.tutor-step.is-active .tutor-step-expand {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.tutor-step-expand-inner {
+  overflow: hidden;
+}
+
+.tutor-step-bio {
+  margin: 12px 0 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: rgba(255, 255, 255, 0.64);
+  max-inline-size: 46ch;
+}
+
+/* Inset sparkle callout box matching inspo.mp4's "02 Lineup" detail card */
+.tutor-step-callout {
+  margin-top: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-inline-size: 46ch;
+}
+.tutor-callout-svg {
+  color: #DF9F89;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.tutor-step[data-tutor-step="1"] .tutor-callout-svg {
+  color: #DFB0CE;
+}
+.tutor-step-callout p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Right Floating Double-Bezel Portrait Stage (matching inspo.mp4 right panel) */
+.tutors-stage-col {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.tutor-portrait-stage {
+  position: relative;
+  width: min(500px, 100%);
+  aspect-ratio: 4 / 4.45;
+  max-height: min(600px, calc(100vh - 156px));
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #0A090A;
+  overflow: hidden;
+  box-shadow:
+    0 32px 68px rgba(0, 0, 0, 0.82),
+    0 0 0 8px rgba(255, 255, 255, 0.035);
+}
+
+.tutor-stage-aura {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 60% at 86% 12%, rgba(176, 117, 101, 0.28) 0%, transparent 72%),
+    radial-gradient(60% 60% at 14% 88%, rgba(149, 87, 125, 0.22) 0%, transparent 72%);
+}
+
+.tutor-stage-halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.14) 1px, transparent 1.25px);
+  background-size: 8px 8px;
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.55) 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.tutor-stage-slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(1.025);
+  pointer-events: none;
+  transition:
+    opacity 420ms cubic-bezier(0.22, 0.8, 0.2, 1),
+    transform 520ms cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+.tutor-stage-slide.is-active {
+  z-index: 2;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.tutor-stage-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tutor-portrait-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.84) 100%);
+}
+
+.tutor-stage-caption {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.tutor-stage-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.9vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: #FFFFFF;
+  text-align: right;
+}
+.tutor-stage-meta span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #DF9F89;
+  text-align: right;
+}
+.tutor-portrait-stage[data-active-tutor="1"] .tutor-stage-meta span {
+  color: #DFB0CE;
+}
+
+.tutor-stage-index {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(10, 9, 10, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: #EAEAEA;
+}
+
+@media (max-width: 960px) {
+  .tutors-scroll-track {
+    min-height: 0;
+  }
+  .tutors-sticky-stage {
+    position: static;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .tutors-stage-col {
+    order: -1;
+  }
+  .tutor-portrait-stage {
+    width: 100%;
+    aspect-ratio: 4 / 3.8;
+    max-height: 420px;
+  }
+  .tutors-accordion-col {
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tutor-stage-slide {
+    transform: none;
   }
 }
 
